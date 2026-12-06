@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: edutube-ai-backend
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false          # you paste this in Render dashboard
+      - key: GROQ_MODEL
+        value: allam-2-7b
+      - key: WHISPER_MODEL
+        value: base
+      - key: TRANSCRIPT_RETENTION_HOURS
+        value: "24"
+      - key: STORAGE_CAP_GB
+        value: "2"
+      - key: FRONTEND_ORIGIN
+        value: https://your-vercel-app.vercel.app

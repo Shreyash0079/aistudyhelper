@@ -1,8 +1,8 @@
 /**
  * All backend API calls.
- * Base URL is /api (proxied to localhost:8000 in dev via vite.config.ts).
+ * Dev:  /api  (proxied to localhost:8000 by Vite)
+ * Prod: VITE_API_URL env var → Render backend URL
  */
-
 import type {
   JobResponse,
   SummaryResponse,
@@ -13,7 +13,9 @@ import type {
   QuizResult,
 } from '../types';
 
-const BASE = '/api';
+// Dev: empty string → Vite proxy sends /api to localhost:8000
+// Prod: VITE_API_URL=https://your-app.onrender.com
+const BASE = (import.meta.env.VITE_API_URL ?? '') + '/api';
 
 async function request<T>(
   method: string,
