@@ -1,0 +1,47 @@
+# ── Python ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# ── Secrets — NEVER commit these ─────────────────────────────────
+backend/.env
+*.env
+
+# ── Data / generated files ────────────────────────────────────────
+backend/data/audio/*.wav
+backend/data/audio/*.part
+backend/data/audio/*_raw.*
+backend/data/pdfs/*.pdf
+# Keep transcripts dir but not cached transcripts
+backend/data/transcripts/*.json
+
+# ── Test artifacts ────────────────────────────────────────────────
+backend/test_*.py
+backend/.pytest_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# ── Node / Frontend ───────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+
+# ── OS ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ───────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
